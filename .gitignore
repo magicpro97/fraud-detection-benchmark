@@ -1,0 +1,192 @@
+# ============================================================
+# Fraud Detection Benchmark - Git Ignore File
+# ============================================================
+
+# -----------------------------------------------------------
+# Python
+# -----------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# -----------------------------------------------------------
+# Jupyter Notebook
+# -----------------------------------------------------------
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# -----------------------------------------------------------
+# Data Files (EXCLUDE - too large)
+# -----------------------------------------------------------
+data/raw/
+data/processed/
+data/*.csv
+data/*.parquet
+data/*.pkl
+data/*.pickle
+*.csv
+*.parquet
+
+# Keep only the data processing script and README
+!data/make_data.py
+!data/README.md
+
+# -----------------------------------------------------------
+# Model Files (EXCLUDE - can be regenerated)
+# -----------------------------------------------------------
+models/
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+
+# -----------------------------------------------------------
+# Results (KEEP small files, EXCLUDE large)
+# -----------------------------------------------------------
+# Keep tables (small CSV files with metrics)
+!results/tables/*.csv
+
+# Keep figures (PNG files are moderate size)
+!results/figs/*.png
+!results/figs/**/*.png
+
+# Exclude any large intermediate files
+results/temp/
+results/cache/
+
+# -----------------------------------------------------------
+# Logs
+# -----------------------------------------------------------
+logs/
+*.log
+
+# -----------------------------------------------------------
+# LaTeX (EXCLUDE auxiliary files)
+# -----------------------------------------------------------
+*.aux
+*.lof
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+.*.lb
+*.synctex.gz
+*.synctex(busy)
+*.pdfsync
+*.alg
+*.loa
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fdb_latexmk
+
+# Keep main LaTeX source and bibliography
+!paper.tex
+!references.bib
+
+# -----------------------------------------------------------
+# Overleaf Package (EXCLUDE - generated files)
+# -----------------------------------------------------------
+overleaf_package/
+*.zip
+*.tar.gz
+
+# -----------------------------------------------------------
+# IDE / Editor
+# -----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# -----------------------------------------------------------
+# OS
+# -----------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# -----------------------------------------------------------
+# Optuna (Hyperparameter tuning - EXCLUDE study databases)
+# -----------------------------------------------------------
+*.db
+optuna_studies/
+
+# -----------------------------------------------------------
+# Temporary files
+# -----------------------------------------------------------
+tmp/
+temp/
+*.tmp
+
+# -----------------------------------------------------------
+# pytest
+# -----------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# -----------------------------------------------------------
+# KEEP THESE IMPORTANT FILES (override above rules)
+# -----------------------------------------------------------
+# Main source code
+!src/**/*.py
+!tests/**/*.py
+
+# Configuration files
+!configs/*.yaml
+!requirements.txt
+!Makefile
+
+# Documentation
+!README.md
+!IMPROVEMENTS.md
+!plan.md
+!demo_improvements.py
+
+# Notebooks (keep for reproducibility)
+!notebooks/*.ipynb
+
+# Results (already specified above but emphasize)
+!results/tables/*.csv
+!results/figs/*.png

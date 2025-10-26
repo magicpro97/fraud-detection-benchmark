@@ -1,0 +1,12 @@
+feature,model_count,avg_rank,models
+card3,5,1.8,"XGB, LGBM, CATBOOST, EBM, LR"
+TransactionAmt,5,2.0,"XGB, LGBM, CATBOOST, EBM, LR"
+card1,5,2.6,"XGB, LGBM, CATBOOST, EBM, LR"
+card2,5,5.0,"XGB, LGBM, CATBOOST, EBM, LR"
+addr1,5,5.2,"XGB, LGBM, CATBOOST, EBM, LR"
+dist1,5,5.8,"XGB, LGBM, CATBOOST, EBM, LR"
+card5,5,6.0,"XGB, LGBM, CATBOOST, EBM, LR"
+addr2,5,9.2,"XGB, LGBM, CATBOOST, EBM, LR"
+TransactionDT,5,9.4,"XGB, LGBM, CATBOOST, EBM, LR"
+dist2,4,8.0,"XGB, LGBM, CATBOOST, EBM"
+TransactionID,1,8.0,LR

@@ -1,0 +1,3 @@
+data:
+  path: data/ieeecis_processed_sample.csv
+  label: label

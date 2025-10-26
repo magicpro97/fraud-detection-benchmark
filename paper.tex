@@ -1,0 +1,177 @@
+\
+\documentclass[journal]{IEEEtran}
+% IEEE Access-like template using IEEEtran class (two-column).
+% Replace with \documentclass{ieeeaccess} if your LaTeX environment has the ieeeaccess class.
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\begin{document}
+
+\title{Interpretable Models vs Modern Deep and Graph Architectures for Financial Fraud Detection: An Empirical Review and Benchmark Study}
+
+\author{%
+  Your Name
+  \thanks{Your affiliation and contact email.}
+}
+
+\maketitle
+
+\begin{abstract}
+Financial fraud detection on transactional data is a high-stakes problem that requires accurate models and transparent explanations for operational trust. This paper presents a survey-style empirical benchmark contrasting \emph{interpretable} machine learning (Logistic Regression, Decision Trees, Explainable Boosting Machines) with \emph{modern} architectures (gradient-boosted trees, transformer-based deep models for tabular data, and anomaly detectors) on the IEEE-CIS Fraud Detection dataset. We standardize time-aware data splits, imbalance handling, cost-constrained thresholding, and rigorous explainability analyses (global and local) using SHAP, PDP/ICE, and stability tests. Our results show that glass-box models deliver competitive detection performance while offering clearer decision rationales and lower operational cost. We discuss trade-offs among performance, interpretability, and deployment feasibility, and provide a reproducible framework for future studies.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fraud Detection, Interpretable Machine Learning, Explainable AI, Tabular Deep Learning, Anomaly Detection, Cost-Sensitive Learning, Time Series Split.
+\end{IEEEkeywords}
+
+\section{Introduction}
+% Motivation, problem statement, contributions
+\begin{itemize}
+  \item Context: high class imbalance, drift, operational costs, regulatory pressure for explainability.
+  \item Gap: lack of head-to-head, time-aware and cost-aware benchmarks contrasting interpretable vs. modern models.
+  \item Contributions:
+  \begin{enumerate}
+    \item A standardized pipeline on IEEE-CIS with temporal splits and leakage safeguards.
+    \item A comparative study: interpretable ML (LR/DT/EBM) vs GBDT vs tabular DL vs anomaly detectors.
+    \item Business-aligned metrics (Recall@FPR$\le\alpha$, Precision@K, Expected Profit) and calibration.
+    \item Global/local explanations with faithfulness \& stability checks; drift analysis and recalibration.
+  \end{enumerate}
+\end{itemize}
+
+\section{Related Work}
+% Brief but structured: interpretable ML for fraud, GBDT, tabular DL, graph-based fraud, anomaly detection, XAI in finance.
+
+\section{Dataset and Preprocessing}
+% IEEE-CIS dataset, feature overview (transaction + identity), anonymization caveats
+% Temporal split (train/valid/test), NA handling, encoding, scaling, engineered temporal aggregates
+% Leakage prevention checklist
+
+\section{Methods}
+\subsection{Interpretable Models}
+% Logistic Regression (L1/L2), shallow Decision Trees, EBM/GAM with pairwise terms
+
+\subsection{Modern Baselines}
+% GBDT (XGBoost/LightGBM/CatBoost), Tabular DL (FT-Transformer/TabTransformer), optional graph models (if graph can be built)
+
+\subsection{Anomaly/Novelty Detectors}
+% ECOD/COPOD etc., usage either as baselines or for pre-flagging unusual samples
+
+\subsection{Imbalance Handling and Calibration}
+% class\_weight, undersampling, SMOTE/SMOTE-NC; Platt vs Isotonic; threshold selection under cost or alert budget
+
+\section{Experimental Setup}
+% Forward-chaining CV, hyperparameter budgets (Optuna), compute environment, seeds
+% Common feature set across models; fair optimization budget
+
+\section{Evaluation Metrics}
+% PR-AUC (primary), ROC-AUC, Recall@FPR<=alpha, Precision@K, Brier score, Calibration curves
+% Expected Profit / Cost curves, Lift/Gain
+
+\section{Results}
+\subsection{Overall Performance}
+% Tables with PR-AUC, Recall@FPR, Precision@K, with 95% bootstrap CI.
+
+\subsection{Explainability Analysis}
+% Global SHAP summary, EBM term plots, PDP/ICE; stability via bootstrap; local case studies (TP/FP/FN).
+
+\subsection{Drift and Recalibration}
+% PSI/KS on top features across time windows; performance decay; recalibration gains.
+
+\subsection{Ablations}
+% Imbalance strategies; engineered temporal features; calibration alternatives.
+
+\section{Discussion}
+% Trade-offs: accuracy vs interpretability vs operational cost and governance
+% Practical recommendations for practitioners
+
+\section{Limitations and Ethical Considerations}
+% Anonymized features, domain mismatch, fairness audits, responsible use, data privacy
+
+\section{Conclusion and Future Work}
+% Summary and directions (graph construction, online learning, active learning, human-in-the-loop)
+
+\section*{Reproducibility Artifacts}
+% Link to code/data processing scripts; instructions to run experiments
+
+% -----------------------
+% FIGURES AND TABLES (PLACEHOLDERS)
+% -----------------------
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/pipeline_placeholder}
+  \caption{Benchmark pipeline: ingest $\rightarrow$ preprocess $\rightarrow$ time-aware split $\rightarrow$ train \& explain $\rightarrow$ cost-constrained evaluation.}
+  \label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/pr_curves_placeholder}
+  \caption{PR-curves on the test window with 95\% bootstrap confidence bands.}
+  \label{fig:pr}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/shap_summary_placeholder}
+  \caption{Global SHAP summary for the top-performing model.}
+  \label{fig:shap}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Dataset statistics for IEEE-CIS Fraud Detection.}
+\label{tab:dataset}
+\begin{tabular}{lrr}
+\toprule
+Item & Count \\
+\midrule
+Transactions &  \# \\
+Identity features &  \# \\
+Engineered features &  \# \\
+Fraud ratio (\%) &  \% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Main results (mean $\pm$ 95\% CI).}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Model & PR-AUC & ROC-AUC & Recall@FPR & Prec@K \\
+\midrule
+LR &  &  &  &  \\
+EBM &  &  &  &  \\
+XGBoost &  &  &  &  \\
+FT-Transformer &  &  &  &  \\
+ECOD &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------
+% BIBLIOGRAPHY
+% -----------------------
+% Use IEEEtran.bst as requested
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
