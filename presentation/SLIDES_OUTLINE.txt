@@ -1,0 +1,216 @@
+═══════════════════════════════════════════════════════════════
+FRAUD DETECTION BENCHMARK - PRESENTATION OUTLINE (15 minutes)
+═══════════════════════════════════════════════════════════════
+
+PART 1: INTRODUCTION (3 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 1: Title (30 sec)
+- Project title
+- Your name, supervisors, institution
+
+📌 SLIDE 2: Problem Background (1 min)
+- Financial fraud costs billions annually
+- Trade-off: Accuracy vs Interpretability
+- GBDT (accurate but black box) vs LR (interpretable but weak)
+
+📌 SLIDE 3: Research Questions (1 min)
+- RQ1: Compare GBDT models (XGB, LGBM, CatBoost)
+- RQ2: Can EBM compete with GBDT?
+- RQ3: Does TabNet offer advantages?
+
+📌 SLIDE 4: Key Concepts (1.5 min)
+- 3 paradigms:
+  1. GBDT: XGBoost, LightGBM, CatBoost
+  2. Interpretable ML: EBM, Logistic Regression
+  3. Deep Learning: TabNet
+
+═══════════════════════════════════════════════════════════════
+
+PART 2: METHODOLOGY (2.5 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 5: Dataset & Methodology (1.5 min)
+- IEEE-CIS: 200K transactions, 27 features
+- Imbalanced: 3.01% fraud (4.15% in test)
+- Temporal split 60/20/20 (NOT random!)
+- Concept drift: 2.4% → 4.15%
+
+📌 SLIDE 6: Evaluation Metrics (1 min)
+- Primary: PR-AUC (Precision-Recall Area Under the Curve) — suitable for imbalanced data
+- Secondary: ROC-AUC (Area Under the Receiver Operating Characteristic Curve)
+- Statistical rigor:
+  * Bootstrap 1,000 iterations
+  * McNemar test (binary predictions)
+  * DeLong test (ROC-AUC — Area Under the Receiver Operating Characteristic Curve)
+
+═══════════════════════════════════════════════════════════════
+
+PART 3: WHY METRICS MATTER (3 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 7: Why These Metrics Matter? (1.5 min)
+- **Concrete Example:** 1,000 transactions (30 frauds)
+  * Model A: Catches 67% frauds, 50 false alarms
+  * Model B: Catches 50% frauds, 10 false alarms
+- **ROC-AUC misleading:** Model B wins (0.92 vs 0.89) due to True Negatives
+- **PR-AUC correct:** Model A wins (0.65 vs 0.48) - better fraud detection
+- **Business impact:** Model A saves $5,000 more
+
+📌 SLIDE 8: Statistical Significance - Why? (1.5 min)
+- **Scenario:** Model A (0.2400) vs Model B (0.2359)
+- **Wrong approach:** 0.2400 > 0.2359 → A is better!
+- **Proper approach:**
+  * Bootstrap CI: [0.2050, 0.2750] vs [0.2121, 0.2619]
+  * Overlap visualization
+  * McNemar test: p=0.127 → statistically equivalent!
+- **Lesson:** Difference is just random noise
+
+═══════════════════════════════════════════════════════════════
+
+PART 4: RESULTS (5.5 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 9: Main Results ⭐ (1.5 min)
+RANKING TABLE:
+1. LGBM: 0.2359 PR-AUC (BEST)
+2. XGB: 0.2261
+3. CatBoost: 0.2011
+4. EBM: 0.1153
+5. TabNet: 0.1088 (DISAPPOINTING!)
+6. LR: 0.0937
+
+Key: Non-overlapping CIs → statistically significant
+
+📌 SLIDE 10: Statistical Significance ⭐ (1 min)
+- McNemar: 13/15 comparisons significant
+- EBM vs TabNet: p=0.833 → NO DIFFERENCE!
+- DeLong: GBDT >> TabNet (p<0.001)
+- TabNet ≈ Logistic Regression (p=0.483)
+
+📌 SLIDE 11: PR Curves (1 min)
+- GBDT (blue): high precision across recall
+- EBM (yellow): moderate
+- TabNet/LR (red): nearly overlap
+
+📌 SLIDE 12: Feature Importance ⭐ (1.5 min)
+8 UNIVERSAL FEATURES:
+1. card3 (0.034)
+2. TransactionAmt (0.022)
+3. card1 (0.019)
+4-8. addr1, card5, dist1, card2, dist2
+
+Insight: Card attributes dominate
+
+📌 SLIDE 13: SHAP Analysis (1 min)
+- Global + local explanations
+- High card3 → fraud risk
+- Enables trust & regulatory compliance
+
+═══════════════════════════════════════════════════════════════
+
+PART 5: DISCUSSION (2.5 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 14: Why TabNet Failed? (1 min)
+3 REASONS:
+1. Dataset size: 200K too small for DL (needs 1M+)
+2. Hyperparameter sensitivity (baseline configs)
+3. Feature engineering: GBDT benefits from preprocessing
+
+📌 SLIDE 15: Production Recommendations ⭐ (1.5 min)
+USE CASE 1: Automated Blocking
+→ LightGBM + SHAP
+  - Maximize PR-AUC (0.2359)
+  - Monthly retraining
+
+USE CASE 2: Manual Review
+→ EBM
+  - Built-in interpretability
+  - Regulatory friendly
+
+BEST PRACTICE: Hybrid (LGBM → EBM)
+
+═══════════════════════════════════════════════════════════════
+
+PART 6: CONCLUSION (3 minutes)
+─────────────────────────────────────────────────────────────
+
+📌 SLIDE 16: Key Contributions (1 min)
+1. Comprehensive benchmark (3 paradigms)
+2. Statistical rigor (bootstrap + significance tests)
+3. Explainability analysis (SHAP + feature consensus)
+4. Practical guidelines (deployment recommendations)
+5. Reproducible research (complete code available)
+
+📌 SLIDE 17: Conclusions ⭐ (1.5 min)
+MAIN FINDINGS:
+✓ GBDT dominance (LGBM: 0.2359)
+✓ Interpretable ML viable (EBM competitive)
+✗ Deep learning limitations (TabNet underperforms)
+✓ 8 universal features identified
+
+TAKE-HOME: For medium-sized tabular data, stick with GBDT!
+
+FUTURE WORK:
+- Hyperparameter optimization
+- Larger datasets (590K)
+- Cost-sensitive learning
+- Fairness analysis
+- Online learning
+
+📌 SLIDE 18: Q&A (remaining time)
+Questions?
+
+═══════════════════════════════════════════════════════════════
+
+BACKUP SLIDES (if needed)
+─────────────────────────────────────────────────────────────
+
+📌 Calibration Curves
+- LGBM: well-calibrated
+- TabNet: underconfident
+- EBM: needs Platt scaling
+
+📌 Local Explanations
+- Case study: True Positive example
+- SHAP waterfall plot
+
+📌 Computational Resources
+- GBDT: <1 min (CPU)
+- TabNet: 2.5 min (GPU)
+- EBM: 1.5 min (CPU)
+
+═══════════════════════════════════════════════════════════════
+
+TIMING CHECKPOINTS
+─────────────────────────────────────────────────────────────
+
+00:00 - Start (Slide 1)
+03:00 - Methodology (Slide 5)
+05:30 - Why Metrics Matter (Slide 7)
+08:30 - Results (Slide 9)
+14:00 - Discussion (Slide 14)
+16:30 - Conclusion (Slide 16)
+17:30 - Q&A
+
+Total: ~17.5 minutes (speak faster on slides 7-8 to fit 15 min if needed)
+
+═══════════════════════════════════════════════════════════════
+
+KEY MESSAGES TO EMPHASIZE
+─────────────────────────────────────────────────────────────
+
+✨ GBDT DOMINANCE
+   "LightGBM achieves best performance at 0.2359 PR-AUC"
+
+✨ TABNET DISAPPOINTING
+   "TabNet shows no statistical difference from Logistic Regression"
+
+✨ EBM VIABLE
+   "EBM offers best interpretability-performance tradeoff"
+
+✨ PRACTICAL VALUE
+   "Hybrid approach: LGBM for automation, EBM for manual review"
+
+═══════════════════════════════════════════════════════════════
